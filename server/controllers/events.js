@@ -10,4 +10,20 @@ const getEvents = async (req, res) => {
     }
 }
 
-export default {getEvents}
+const getEventById = async (req, res) => {
+    try{
+        const selectQuery = `
+        SELECT event_name, artists, date, time, venue, genre, ticket_price, description
+        FROM events
+        WHERE id=$1
+        `
+        const eventId = req.params.eventId
+        const result = await pool.query(selectQuery, [eventId])
+        res.status(200).json(result.rows[0])
+    }
+    catch(err){
+        res.status(409).json({error: err.message})
+    }
+}
+
+export default {getEvents, getEventById}
